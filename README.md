@@ -1,2 +1,0 @@
-# OhMyMiteClient
- Some tweaks

@@ -1,0 +1,37 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.github.debris.debrisclient.mixins",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [
+  ],
+  "client": [
+    "IClientMixin",
+    "IPlayerControllerMPMixin",
+    "LocaleMixin",
+    "MinecraftMixin",
+    "MovementInputFromOptionsMixin",
+    "PlayerControllerMixin",
+    "container.ContainerMixin",
+    "entity.ClientPlayerMixin",
+    "font.FontRendererMixin",
+    "gui.GuiChatMixin",
+    "gui.GuiContainerCreativeMixin",
+    "gui.GuiContainerMixin",
+    "gui.GuiIngameMixin",
+    "gui.GuiMainMenuMixin",
+    "gui.GuiTextFieldMixin",
+    "gui.IGuiContainerMixin",
+    "gui.IGuiMerchantMixin",
+    "gui.IGuiScreenMixin",
+    "movement.MovementMixin",
+    "movement.PlayerAbilitiesMixin",
+    "render.EntityRendererMixin",
+    "render.RenderManagerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "plugin": "com.github.debris.debrisclient.mixin.MixinPlugin",
+  "refmap": "mixins.debrisclient.refmap.json"
+}
