@@ -11,5 +11,13 @@
   "mixins": [
   ],
   "client": [
+    "nei.GuiRecipeMixin",
+    "waila.RayTracingMixin",
+    "xaerominimap.GuiAddWaypointMixin",
+    "xaerominimap.MinimapFBORendererMixin",
+    "xaerominimap.MinimapRendererMixin",
+    "xaerominimap.MinimapSafeModeRendererMixin",
+    "xaerominimap.WaypointsIngameRendererMixin",
+    "xaeroworldmap.GuiMapMixin"
   ]
 }

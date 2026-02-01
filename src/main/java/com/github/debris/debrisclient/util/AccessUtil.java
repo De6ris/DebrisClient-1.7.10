@@ -1,11 +1,11 @@
 package com.github.debris.debrisclient.util;
 
 import com.github.debris.debrisclient.inventory.section.IContainer;
-import com.github.debris.debrisclient.mixins.IClientMixin;
-import com.github.debris.debrisclient.mixins.IPlayerControllerMPMixin;
-import com.github.debris.debrisclient.mixins.gui.IGuiContainerMixin;
-import com.github.debris.debrisclient.mixins.gui.IGuiMerchantMixin;
-import com.github.debris.debrisclient.mixins.gui.IGuiScreenMixin;
+import com.github.debris.debrisclient.mixins.client.IClientMixin;
+import com.github.debris.debrisclient.mixins.client.IPlayerControllerMPMixin;
+import com.github.debris.debrisclient.mixins.client.gui.IGuiContainerMixin;
+import com.github.debris.debrisclient.mixins.client.gui.IGuiMerchantMixin;
+import com.github.debris.debrisclient.mixins.client.gui.IGuiScreenMixin;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiMerchant;

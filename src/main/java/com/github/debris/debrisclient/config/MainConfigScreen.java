@@ -1,5 +1,6 @@
 package com.github.debris.debrisclient.config;
 
+import com.github.debris.debrisclient.feat.HideRecipeCategory;
 import com.google.common.collect.ImmutableSet;
 import cpw.mods.fml.client.IModGuiFactory;
 import fi.dy.masa.malilib.gui.screen.DefaultConfigScreen;
@@ -18,7 +19,13 @@ public class MainConfigScreen extends DefaultConfigScreen implements IModGuiFact
     }
 
     @Override
-    public void initialize(Minecraft minecraftInstance) {
+    public void onGuiClosed() {
+        HideRecipeCategory.refresh();
+        super.onGuiClosed();
+    }
+
+    @Override
+    public void initialize(Minecraft client) {
 
     }
 

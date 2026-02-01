@@ -22,33 +22,31 @@ public class MainConfig extends SimpleConfigs {
     public static final ConfigInteger PeriodicUseInterval = ofInteger("ommc.periodicUseInterval", 10, 1, 200, "单位为刻");
     public static final ConfigDouble FlySpeedLevel = ofDouble("FlySpeedLevel", 0.99d, 0.0d, 1.0d);
     public static final ConfigDouble FlySpeedVertical = ofDouble("FlySpeedVertical", 0.99d, 0.0d, 1.0d);
-    public static final ConfigInteger TasksPerTick = ofInteger("每刻执行任务数", 5, 0, 20, "关于本模组的任务队列");
-    public static final ConfigDouble QuitGameThreshold = ofDouble("低血量退出游戏阈值", 2.0D, 0.0D, Double.MAX_VALUE, false, "受到伤害后低于此血量时, 触发退出游戏");
-    public static final ConfigInteger QuitGameSpeed = ofInteger("低血量退出速度", 4, 2, 100, "模拟按下Esc之后, 点击退出按钮之前的时间(单位刻), 单机游戏不能调太低, 因为可能导致存档损坏");
-    public static final ConfigInteger QuitGameCounter = ofInteger("低血量免退出倒计时", 60, 1, 100, "在这段时间(单位秒)过去之前, 你进入游戏时不会自动退出");
     public static final ConfigStringList IMBlockerWhiteList = ofStringList("输入法修复白名单", ImmutableList.of(), "在这些GUI中不会禁用输入法\n建议用按键添加而不是手动编辑");
     public static final ConfigInteger FastLeftClickFrequency = ofInteger("左键连点频率", 16, 1, 64);
     public static final ConfigInteger FastRightClickFrequency = ofInteger("右键连点频率", 16, 1, 64);
+    public static final ConfigStringList HiddenRecipeCategories = ofStringList("已隐藏的配方类型", ImmutableList.of());
 
 
     // compat
-    public static final ConfigBoolean IMBlocker = ofBoolean("输入法修复", true, "根据GUI的输入需求, 启用或禁用输入法\n仅特定平台有效");
+    public static final ConfigBoolean IMBlocker = ofBoolean("输入法修复", false, "已烂尾,建议使用ingameime\n根据GUI的输入需求, 启用或禁用输入法\n仅特定平台有效");
     public static final ConfigBoolean ForceASCII = ofBoolean("强制ASCII字体", false, "修改后需重载语言文件");
     public static final ConfigBoolean FontShadowOverride = ofBoolean("覆写字体阴影", false, "此选项可能会解决阴影问题");
     public static final ConfigEnum<FontShadowWidth> AsciiFontShadow = ofEnum("Ascii字体阴影", FontShadowWidth.WIDE);
     public static final ConfigEnum<FontShadowWidth> UnicodeFontShadow = ofEnum("Unicode字体阴影", FontShadowWidth.NARROW);
-    public static final ConfigBoolean InputFix = ofBoolean("中文输入修复", "暂未实现");
 
 
-    // press
+    // hotkey
     public static final ConfigHotkey OpenWindow = ofHotkey("OpenWindow", KeyCodes.getStorageString(Keyboard.KEY_X, Keyboard.KEY_C), "打开本模组的配置");
     public static final ConfigHotkey OpenModule_Inventory = ofHotkey("配置模块:物品栏", KeyCodes.getStorageString(Keyboard.KEY_I, Keyboard.KEY_C));
-    public static final ConfigHotkey CopyTP = ofHotkey("CopyTP", KeyCodes.getStorageString(Keyboard.KEY_F3, Keyboard.KEY_C), "按下后复制到剪贴板");
-    public static final ConfigHotkey ToggleGameMode = ofHotkey("ToggleGameMode", KeyCodes.getStorageString(Keyboard.KEY_F3, Keyboard.KEY_F4), "在生存和创造之间切换");
+    public static final ConfigHotkey CopyTP = ofHotkey("CopyTP", "", "按下后复制到剪贴板");
+    public static final ConfigHotkey ToggleGameMode = ofHotkey("ToggleGameMode", "", "在生存和创造之间切换");
     public static final ConfigHotkey FreeCam = ofHotkey("灵魂出窍");
     public static final ConfigHotkey AddToIMBlockerWhiteList = ofHotkey("添加GUI至输入法修复白名单", KeybindSettings.GUI, "在GUI中按下");
     public static final ConfigHotkey AlignWithEnderEye = ofHotkey("对齐末影之眼", "");
     public static final ConfigHotkey CopyMeasureData = ofHotkey("复制测量数据", "");
+    public static final ConfigHotkey HideRecipeCategory = ofHotkey("隐藏配方类型", "", KeybindSettings.GUI);
+    public static final ConfigHotkey SearchOnMcMod = ofHotkey("在模组百科搜索", KeybindSettings.GUI, "暂未实现");
 
 
     // toggle
@@ -65,7 +63,6 @@ public class MainConfig extends SimpleConfigs {
     public static final ConfigToggle PeriodicUse = ofToggle("ommc.periodicUse");
     public static final ConfigToggle FastRightClick = ofToggle("右键连点");
     public static final ConfigToggle FastFlying = ofToggle("FastFlying");
-    public static final ConfigToggle AutoQuitGame = ofToggle("低血量退出游戏");
     public static final ConfigToggle GammaOverride = ofToggle("强制夜视");
 
 
@@ -74,6 +71,7 @@ public class MainConfig extends SimpleConfigs {
     public static final ConfigToggle DisableNausea = ofToggle("禁用反胃");
     public static final ConfigToggle DisableBlindness = ofToggle("禁用失明");
     public static final ConfigToggle CullEntityRender = ofToggle("CullEntityRender");
+    public static final ConfigToggle HideSpecificButtons = ofToggle("隐藏特定按钮", true, "超级秘密设置\n直播设置");
 
 
     // debug
@@ -85,7 +83,7 @@ public class MainConfig extends SimpleConfigs {
 
     public static final List<ConfigBase<?>> numerical;
     public static final List<ConfigBase<?>> compat;
-    public static final List<ConfigHotkey> press;
+    public static final List<ConfigHotkey> hotkey;
     public static final List<ConfigToggle> toggle;
     public static final List<ConfigToggle> yeet;
 
@@ -119,13 +117,10 @@ public class MainConfig extends SimpleConfigs {
             PeriodicUseInterval,
             FlySpeedLevel,
             FlySpeedVertical,
-            TasksPerTick,
-            QuitGameThreshold,
-            QuitGameSpeed,
-            QuitGameCounter,
             IMBlockerWhiteList,
             FastLeftClickFrequency,
-            FastRightClickFrequency
+            FastRightClickFrequency,
+            HiddenRecipeCategories
         );
 
         compat = ImmutableList.of(
@@ -133,11 +128,10 @@ public class MainConfig extends SimpleConfigs {
             ForceASCII,
             FontShadowOverride,
             AsciiFontShadow,
-            UnicodeFontShadow,
-            InputFix
+            UnicodeFontShadow
         );
 
-        press = ImmutableList.of(
+        hotkey = ImmutableList.of(
             OpenWindow,
             OpenModule_Inventory,
             CopyTP,
@@ -145,7 +139,9 @@ public class MainConfig extends SimpleConfigs {
             FreeCam,
             AddToIMBlockerWhiteList,
             AlignWithEnderEye,
-            CopyMeasureData
+            CopyMeasureData,
+            HideRecipeCategory,
+            SearchOnMcMod
         );
 
         toggle = ImmutableList.of(
@@ -162,7 +158,6 @@ public class MainConfig extends SimpleConfigs {
             PeriodicUse,
             FastRightClick,
             FastFlying,
-            AutoQuitGame,
             GammaOverride
         );
 
@@ -170,13 +165,14 @@ public class MainConfig extends SimpleConfigs {
             DisableScoreBoard,
             DisableNausea,
             DisableBlindness,
-            CullEntityRender
+            CullEntityRender,
+            HideSpecificButtons
         );
 
         ImmutableList.Builder<ConfigBase<?>> valuesBuilder = ImmutableList.builder();
         valuesBuilder.addAll(numerical);
         valuesBuilder.addAll(compat);
-        valuesBuilder.addAll(press);
+        valuesBuilder.addAll(hotkey);
         valuesBuilder.addAll(toggle);
         valuesBuilder.addAll(yeet);
         ALL_CONFIGS = valuesBuilder.build();
@@ -198,7 +194,7 @@ public class MainConfig extends SimpleConfigs {
         configTabBuilder.add(new ConfigTab("generic", ALL_CONFIGS));
         configTabBuilder.add(new ConfigTab("ommc.numerical", numerical));
         configTabBuilder.add(new ConfigTab("ommc.compat", compat));
-        configTabBuilder.add(new ConfigTab("ommc.press", press));
+        configTabBuilder.add(new ConfigTab("ommc.hotkey", hotkey));
         configTabBuilder.add(new ConfigTab("ommc.toggle", toggle));
         configTabBuilder.add(new ConfigTab("ommc.yeet", yeet));
         configTabs = configTabBuilder.build();

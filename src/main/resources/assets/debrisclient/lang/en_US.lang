@@ -52,7 +52,7 @@ config.enum.ommc.item_sorting_order.PINYIN=Pinyin
 
 config.tab.ommc.numerical=Numerical
 config.tab.ommc.compat=Compat
-config.tab.ommc.press=Press
+config.tab.ommc.hotkey=热键
 config.tab.ommc.toggle=Toggle
 config.tab.ommc.yeet=Yeet
 config.tab.ommc.inventory_tweaks=Inventory Tweaks

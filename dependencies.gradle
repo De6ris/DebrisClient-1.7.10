@@ -34,14 +34,15 @@
  * For more details, see https://docs.gradle.org/8.0.1/userguide/java_library_plugin.html#sec:java_library_configurations_graph
  */
 dependencies {
-    runtimeOnlyNonPublishable("com.github.GTNewHorizons:NotEnoughItems:2.7.4-GTNH:dev")
+    implementation("com.github.GTNewHorizons:NotEnoughItems:2.8.44-GTNH:dev")
     compileOnly("org.jetbrains:annotations:26.0.2")
     implementation(files("D:\\Code\\Java\\Forge1.7.10\\libs\\manylib-2.3.0.jar"))
     implementation(files("D:\\Code\\Java\\Forge1.7.10\\libs\\jna-5.15.0.jar"))
     implementation(files("D:\\Code\\Java\\Forge1.7.10\\libs\\jna-platform-5.15.0.jar"))
-    devOnlyNonPublishable(rfg.deobf(files("D:\\Code\\Java\\Forge1.7.10\\libs\\Waila-1.8.2.jar")))
-    devOnlyNonPublishable(rfg.deobf(files("libs\\Xaeros_Minimap_21.10.44_Forge_1.7.10.jar")))
-    devOnlyNonPublishable(rfg.deobf(files("libs\\XaerosWorldMap_1.14.1.33_Forge_1.7.10.jar")))
+    compileOnly(rfg.deobf(files("D:\\Code\\Java\\Forge1.7.10\\libs\\Waila-1.8.2.jar")))
+    compileOnly(rfg.deobf(files("libs\\Xaeros_Minimap_21.10.44_Forge_1.7.10.jar")))
+    compileOnly(rfg.deobf(files("libs\\XaerosWorldMap_1.14.1.33_Forge_1.7.10.jar")))
+    compileOnly(rfg.deobf(files("libs\\angelica-1.0.0-beta66b.jar")))
 //    shadowImplementation(files("D:\\Code\\Java\\Forge1.7.10\\libs\\jna-5.15.0.jar"))
 //    shadowImplementation(files("D:\\Code\\Java\\Forge1.7.10\\libs\\jna-platform-5.15.0.jar"))
 }

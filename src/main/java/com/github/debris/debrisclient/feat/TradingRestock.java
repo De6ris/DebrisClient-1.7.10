@@ -1,5 +1,6 @@
 package com.github.debris.debrisclient.feat;
 
+import com.github.debris.debrisclient.inventory.InventoryTweaks;
 import com.github.debris.debrisclient.inventory.InventoryUtil;
 import com.github.debris.debrisclient.inventory.section.ContainerSection;
 import com.github.debris.debrisclient.inventory.section.EnumSection;
@@ -16,7 +17,7 @@ import java.util.Optional;
 
 public class TradingRestock {
     public static void tryTradingRestock(GuiMerchant guiMerchant) {
-        SortInventory.makeSureNotHoldingItem(EnumSection.InventoryStorage.get());
+        InventoryTweaks.clearCursor(EnumSection.InventoryStorage.get());
         ContainerSection merchantIn = EnumSection.MerchantIn.get();
         ItemStack[] required = getRequiredItems(guiMerchant);
         ItemStack firstItem = required[0];

@@ -1,14 +1,15 @@
 package com.github.debris.debrisclient.mixin;
 
+import com.github.debris.debrisclient.util.ModReference;
 import com.google.common.collect.ImmutableList;
 
 import java.util.List;
 import java.util.Set;
 
 public enum Mixins {
-    WAILA("Waila", ImmutableList.of("waila.RayTracingMixin")),
+    WAILA(ModReference.WAILA, ImmutableList.of("waila.RayTracingMixin")),
     XAERO_MINI(
-        "XaeroMinimap",
+        ModReference.XAERO_MINI,
         ImmutableList.of(
             "xaerominimap.GuiAddWaypointMixin",
             "xaerominimap.MinimapFBORendererMixin",
@@ -18,9 +19,15 @@ public enum Mixins {
         )
     ),
     XAERO_WORLD(
-        "XaeroWorldMap",
+        ModReference.XAERO_WORLD,
         ImmutableList.of(
             "xaeroworldmap.GuiMapMixin"
+        )
+    ),
+    NEI(
+        ModReference.NEI,
+        ImmutableList.of(
+            "nei.GuiRecipeMixin"
         )
     );
 

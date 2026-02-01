@@ -2,6 +2,7 @@ package com.github.debris.debrisclient.event;
 
 import com.github.debris.debrisclient.config.MainConfig;
 import com.github.debris.debrisclient.feat.FreeCam;
+import com.github.debris.debrisclient.feat.HideRecipeCategory;
 import com.github.debris.debrisclient.feat.IMBlocker;
 import fi.dy.masa.malilib.interfaces.IWorldLoadListener;
 import net.minecraft.client.Minecraft;
@@ -20,5 +21,6 @@ public class WorldLoadListener implements IWorldLoadListener {
     @Override
     public void onWorldLoadPost(@Nullable WorldClient worldBefore, @Nullable WorldClient worldAfter, Minecraft mc) {
         IMBlocker.onWorldLoad();
+        HideRecipeCategory.refresh();
     }
 }

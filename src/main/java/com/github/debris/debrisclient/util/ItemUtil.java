@@ -25,4 +25,8 @@ public class ItemUtil {
         if (to.stackSize >= to.getMaxStackSize()) return false;// full slot can not merge
         return compareIDMeta(to, from);
     }
+
+    public static boolean isContainer(ItemStack itemStack) {
+        return false;
+    }
 }

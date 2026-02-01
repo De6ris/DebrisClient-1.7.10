@@ -52,7 +52,7 @@ config.enum.ommc.item_sorting_order.PINYIN=拼音
 
 config.tab.ommc.numerical=数值设置
 config.tab.ommc.compat=兼容
-config.tab.ommc.press=按下
+config.tab.ommc.hotkey=热键
 config.tab.ommc.toggle=切换
 config.tab.ommc.yeet=禁用
 config.tab.ommc.inventory_tweaks=物品栏功能

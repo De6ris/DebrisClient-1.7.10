@@ -45,12 +45,20 @@ public class ConfigFactory {
         return new ConfigToggle(name);
     }
 
+    public static ConfigToggle ofToggle(String name, boolean defaultValue) {
+        return new ConfigToggle(name, defaultValue);
+    }
+
     public static ConfigToggle ofToggle(String name, String comment) {
         return new ConfigToggle(name, comment);
     }
 
+    public static ConfigToggle ofToggle(String name, boolean defaultValue, String comment) {
+        return new ConfigToggle(name, "", defaultValue, comment);
+    }
+
     public static ConfigHotkey ofHotkey(String name) {
-        return ofHotkey(name, KeybindSettings.DEFAULT, null);
+        return ofHotkey(name, "", KeybindSettings.DEFAULT, null);
     }
 
     public static ConfigHotkey ofHotkey(String name, int defaultKey, String comment) {
@@ -58,7 +66,11 @@ public class ConfigFactory {
     }
 
     public static ConfigHotkey ofHotkey(String name, String storageString) {
-        return ofHotkey(name, storageString, null);
+        return ofHotkey(name, storageString, KeybindSettings.DEFAULT, null);
+    }
+
+    public static ConfigHotkey ofHotkey(String name, String storageString, KeybindSettings settings) {
+        return ofHotkey(name, storageString, settings, null);
     }
 
     public static ConfigHotkey ofHotkey(String name, String storageString, String comment) {
@@ -66,7 +78,11 @@ public class ConfigFactory {
     }
 
     public static ConfigHotkey ofHotkey(String name, KeybindSettings settings, String comment) {
-        return new ConfigHotkey(name, KeybindMulti.fromStorageString("", settings), comment);
+        return ofHotkey(name, "", settings, comment);
+    }
+
+    public static ConfigHotkey ofHotkey(String name, String storageString, KeybindSettings settings, String comment) {
+        return new ConfigHotkey(name, KeybindMulti.fromStorageString(storageString, settings), comment);
     }
 
     public static ConfigHotkey ofHotkey(String name, IKeybind keybind, String comment) {
@@ -91,6 +107,10 @@ public class ConfigFactory {
 
     public static ConfigBoolean ofBooleanWithDependency(String name, String modId, String comment) {
         return new ConfigBooleanWithDependency(name, modId, comment);
+    }
+
+    public static ConfigStringList ofStringList(String name, ImmutableList<String> defaultValue) {
+        return ofStringList(name, defaultValue, null);
     }
 
     public static ConfigStringList ofStringList(String name, ImmutableList<String> defaultValue, String comment) {

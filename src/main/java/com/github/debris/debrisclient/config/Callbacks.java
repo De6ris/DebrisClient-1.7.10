@@ -49,12 +49,9 @@ public class Callbacks {
 
         MainConfig.CopyMeasureData.getKeybind().setCallback((action, key) -> MiscFeat.copyMeasureData(client));
 
-        InventoryConfig.SortItem.getKeybind().setCallback((keyAction, iKeybind) -> {
-            if (!InventoryTweaks.isActive()) return false;
-            if (Predicates.notInGuiContainer(client)) return false;
-            SoundUtils.click(client);
-            return SortInventory.trySort();
-        });
+        MainConfig.SearchOnMcMod.getKeybind().setCallback((action, key) -> SearchOnMcMod.onKey(client));
+
+        InventoryConfig.SortItem.getKeybind().setCallback((keyAction, iKeybind) -> SortInventory.onKey(client));
 
         InventoryConfig.TradingRestock.getKeybind().setCallback((keyAction, iKeybind) -> {
             if (!InventoryTweaks.isActive()) return false;

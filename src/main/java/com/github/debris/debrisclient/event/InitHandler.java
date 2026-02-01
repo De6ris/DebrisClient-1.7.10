@@ -17,7 +17,7 @@ public class InitHandler implements IInitializationHandler {
         WorldLoadListener worldLoadListener = new WorldLoadListener();
         WorldLoadHandler.getInstance().registerWorldLoadPreHandler(worldLoadListener);
         WorldLoadHandler.getInstance().registerWorldLoadPostHandler(worldLoadListener);
-        TickHandler.getInstance().registerClientTickHandler(new TickHandlers());
+        TickHandler.getInstance().registerClientTickHandler(TickHandlers.getInstance());
         Callbacks.init(Minecraft.getMinecraft());
         if (MainConfig.GammaOverride.getBooleanValue()) MainConfig.GammaOverride.onValueChanged();
     }

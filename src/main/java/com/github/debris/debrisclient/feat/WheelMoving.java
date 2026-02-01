@@ -2,6 +2,7 @@ package com.github.debris.debrisclient.feat;
 
 import com.github.debris.debrisclient.config.InventoryConfig;
 import com.github.debris.debrisclient.inventory.InventoryUtil;
+import com.github.debris.debrisclient.inventory.WheelMovingMode;
 import com.github.debris.debrisclient.inventory.section.ContainerSection;
 import com.github.debris.debrisclient.inventory.section.EnumSection;
 import com.github.debris.debrisclient.inventory.section.SectionHandler;
@@ -15,10 +16,15 @@ import java.util.stream.Collectors;
 
 public class WheelMoving {
     public static void wheelListener(Slot mouseOver) {
+        WheelMovingMode mode = InventoryConfig.WheelMoving.getEnumValue();
+
+        if (mode == WheelMovingMode.NONE) return;
+
         int wheelStatus = Mouse.getDWheel();
         if (wheelStatus == 0) return;
         boolean scrollDown = wheelStatus < 0;
-        if (InventoryConfig.WheelMovingInvert.getBooleanValue()) scrollDown = !scrollDown;
+
+        if (mode == WheelMovingMode.REVERSE) scrollDown = !scrollDown;
 
         ContainerSection playerStorage = EnumSection.InventoryStorage.get();
         if (playerStorage == null) return;

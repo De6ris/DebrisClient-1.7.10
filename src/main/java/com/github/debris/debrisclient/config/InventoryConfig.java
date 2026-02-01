@@ -2,6 +2,7 @@ package com.github.debris.debrisclient.config;
 
 import com.github.debris.debrisclient.DebrisClient;
 import com.github.debris.debrisclient.feat.EnumToolSwitchMode;
+import com.github.debris.debrisclient.inventory.WheelMovingMode;
 import com.github.debris.debrisclient.inventory.sort.SortCategory;
 import com.google.common.collect.ImmutableList;
 import fi.dy.masa.malilib.config.SimpleConfigs;
@@ -25,9 +26,10 @@ public class InventoryConfig extends SimpleConfigs {
     // inventory tweaks
     public static final ConfigBoolean ShouldTweakInventory = ofBoolean("物品栏功能", "本模组任何物品栏操作都需要这个开启");
     public static final ConfigBoolean ContinuousOperation = ofBoolean("连续操作", "长按Shift和左键时能连续移动物品\n长按Shift和丢弃时能连续丢弃物品");
-    public static final ConfigBoolean WheelMoving = ofBoolean("滚轮移动");
-    public static final ConfigBoolean WheelMovingInvert = ofBoolean("滚轮移动反转");
+    public static final ConfigEnum<WheelMovingMode> WheelMoving = ofEnum("滚轮移动", WheelMovingMode.NONE);
     public static final ConfigBoolean BetterQuickMoving = ofBoolean("更好的快速移动", "即Shift移动");
+    public static final ConfigBoolean SortingContainersLast = ofBoolean("整理时容器置于末端", true, "潜影盒, 收纳袋");
+    public static final ConfigBoolean CachedSorting = ofBoolean("整理时使用缓存算法", true, "相比直接操作, 可减少发包");
     public static final ConfigEnum<SortCategory> ItemSortingOrder = ofEnum("ommc.item_sorting_order", SortCategory.CREATIVE_INVENTORY);
     public static final ConfigBoolean ToolSwitch = ofBoolean("ToolSwitch");
     public static final ConfigEnum<EnumToolSwitchMode> ToolSwitchMode = ofEnum("ommc.tool_switch_mode", EnumToolSwitchMode.Order);
@@ -58,7 +60,6 @@ public class InventoryConfig extends SimpleConfigs {
             ShouldTweakInventory,
             ContinuousOperation,
             WheelMoving,
-            WheelMovingInvert,
             BetterQuickMoving,
             ItemSortingOrder,
             ToolSwitch,
